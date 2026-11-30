@@ -1,0 +1,97 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@theme {
+  /* This defines your colors for use in the app */
+  --color-bg: var(--bg);
+  --color-fg: var(--fg);
+  --color-accent: var(--accent);
+  --color-surface: var(--surface);
+}
+
+/* Tell Tailwind to use the .dark class strategy */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Custom Combo CSS */
+@layer utilities {
+  .text-brand {
+    @apply font-serif tracking-tight leading-tight text-fg;
+  }
+  .text-title {
+    @apply font-serif tracking-tight leading-snug text-fg;
+  }
+  .text-body {
+    @apply font-sans text-base leading-relaxed opacity-80 text-fg;
+  }
+  .text-whisper {
+    @apply font-sans text-sm leading-relaxed opacity-60 text-fg;
+  }
+}
+
+:root {
+  --bg: #f3ecec;
+  --fg: #000000;
+  --accent: #E8A0BF;
+  --surface: #FFFFFF;
+}
+
+:root.dark {
+  --bg: #121212;
+  --fg: #FFFFFF;
+  --accent: #C9A24D;
+  --surface: #1A1A1A;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+.grain {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+
+  opacity: 0.035;
+
+  mix-blend-mode: soft-light;
+
+  will-change: transform;
+
+  transform: translateZ(0);
+
+  background-image:url("/textures/grain.png");
+  background-size: 280px;
+  
+  animation: grainMove 12s steps(10) infinite;
+
+  -webkit-animation: grainMove 12s steps(10) infinite;
+}
+
+/* subtle movement */
+@keyframes grainMove {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+
+  20% {
+    transform: translate(-5%, 10%) rotate(0.3deg);
+  }
+
+  40% {
+    transform: translate(7%, -15%) rotate(-0.3deg);
+  }
+
+  60% {
+    transform: translate(-10%, 5%) rotate(0.2deg);
+  }
+
+  80% {
+    transform: translate(5%, -10%) rotate(-0.2deg);
+  }
+
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+}
